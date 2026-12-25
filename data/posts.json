@@ -1,0 +1,67 @@
+[
+  {
+    "id": "p1",
+    "authorId": "u2",
+    "authorName": "Jordan Lee",
+    "authorAvatarURL": null,
+    "content": "Perfect pour technique for the classic Negroni. Equal parts, proper stir, and patience. That's the secret.",
+    "imageURL": null,
+    "likeCount": 47,
+    "commentCount": 12,
+    "timestamp": "2026-12-22T18:00:00Z",
+    "circleTag": "Negroni Nights",
+    "isLiked": false
+  },
+  {
+    "id": "p2",
+    "authorId": "u2",
+    "authorName": "Jordan Lee",
+    "authorAvatarURL": null,
+    "content": "Tonight special: Detroit Sour with house-made sour mix and silky egg white foam. Come taste the difference at The Nest.",
+    "imageURL": null,
+    "likeCount": 31,
+    "commentCount": 8,
+    "timestamp": "2026-12-21T20:30:00Z",
+    "circleTag": "Detroit Pour Crew",
+    "isLiked": true
+  },
+  {
+    "id": "p3",
+    "authorId": "u1",
+    "authorName": "Alex Rivera",
+    "authorAvatarURL": null,
+    "content": "Finally tried making an Espresso Martini at home. Third attempt and I finally nailed the foam. The dry shake is everything.",
+    "imageURL": null,
+    "likeCount": 23,
+    "commentCount": 5,
+    "timestamp": "2026-12-20T15:00:00Z",
+    "circleTag": "Detroit Pour Crew",
+    "isLiked": false
+  },
+  {
+    "id": "p4",
+    "authorId": "u3",
+    "authorName": "Maya Santos",
+    "authorAvatarURL": null,
+    "content": "Aperol Spritz season is officially here. Nothing beats that bright orange glow on a warm evening.",
+    "imageURL": null,
+    "likeCount": 64,
+    "commentCount": 18,
+    "timestamp": "2026-12-19T17:45:00Z",
+    "circleTag": "Negroni Nights",
+    "isLiked": true
+  },
+  {
+    "id": "p5",
+    "authorId": "u5",
+    "authorName": "Chris Nguyen",
+    "authorAvatarURL": null,
+    "content": "Just scored a bottle of Blantons for my home bar. The Old Fashioned game just leveled up significantly.",
+    "imageURL": null,
+    "likeCount": 19,
+    "commentCount": 4,
+    "timestamp": "2026-12-18T21:00:00Z",
+    "circleTag": "Detroit Pour Crew",
+    "isLiked": false
+  }
+]
