@@ -189,6 +189,11 @@ function renderDetail(content, beverages, id) {
   const header = renderScreenHeader(beverage.name, { showBack: true });
   content.appendChild(header);
 
+  const isFeatured = beverages[0]?.id === id;
+  const chipHTML = isFeatured
+    ? `<span class="label-chip" style="--chip-color: var(--color-ember)">${iconHTML('sparkles', 10)}<span>BEVERAGE OF THE DAY</span></span>`
+    : `<span class="label-chip" style="--chip-color: var(--color-azure)">${iconHTML('wineglassFill', 10)}<span>${beverage.categoryDisplay || 'Cocktail'}</span></span>`;
+
   // Hero
   const heroCard = document.createElement('article');
   heroCard.className = 'hero-card';
@@ -199,10 +204,7 @@ function renderDetail(content, beverages, id) {
       <div class="hero-card__fade"></div>
     </div>
     <div class="hero-card__content">
-      <span class="label-chip" style="--chip-color: var(--color-ember)">
-        ${iconHTML('sparkles', 10)}
-        <span>BEVERAGE OF THE DAY</span>
-      </span>
+      ${chipHTML}
       <h2 class="hero-card__title">${beverage.name}</h2>
       <p class="hero-card__subtitle">${beverage.description}</p>
     </div>

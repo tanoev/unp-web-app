@@ -77,23 +77,29 @@ async function render() {
     content.appendChild(profileCard);
   }
 
-  // Aura card — clean score + progress layout
+  // Aura card — full featured rewards section
   const rewards = await repo.fetchRewards();
   const reward = rewards[0];
   if (reward) {
     const auraCard = document.createElement('div');
     auraCard.className = 'aura-card';
     auraCard.style.marginTop = 'var(--space-md)';
-    auraCard.style.cursor = 'pointer';
-    auraCard.addEventListener('click', () => { window.location.hash = '#/aura'; });
 
     const zone = document.createElement('div');
     zone.className = 'aura-zone';
 
-    // Top row: tier icon + points score on left, "next tier" info on right
+    // Header: AURA label
+    const auraHeader = document.createElement('div');
+    auraHeader.className = 'aura-zone__header';
+    const auraLabel = document.createElement('span');
+    auraLabel.className = 'aura-zone__label';
+    auraLabel.textContent = 'AURA';
+    auraHeader.appendChild(auraLabel);
+    zone.appendChild(auraHeader);
+
+    // Score row: tier icon + big points + tier badge
     const scoreRow = document.createElement('div');
     scoreRow.className = 'aura-score-row';
-
     const scoreLeft = document.createElement('div');
     scoreLeft.className = 'aura-score-row__left';
     const tierIcon = icon(reward.tierIcon, 28);
@@ -134,13 +140,9 @@ async function render() {
     zone.appendChild(scoreRow);
 
     // Progress bar
-    const progressPct = reward.ptsNeeded != null
-      ? Math.min(((reward.points - (reward.nextTierPoints - reward.ptsNeeded - reward.points + reward.points)) / reward.nextTierPoints) * 100, 100)
-      : 100;
     const tierMin = Reward.tiers.find(t => t.key === reward.tier)?.min || 0;
     const tierMax = reward.nextTierPoints;
     const barPct = tierMax === 999999 ? 100 : Math.min(((reward.points - tierMin) / (tierMax - tierMin)) * 100, 100);
-
     const progress = document.createElement('div');
     progress.className = 'tier-progress';
     const fill = document.createElement('div');
@@ -150,7 +152,7 @@ async function render() {
     progress.appendChild(fill);
     zone.appendChild(progress);
 
-    // Below bar: current tier on left, tier details link on right
+    // Below bar: current tier on left, next tier info on right
     const tierRow = document.createElement('div');
     tierRow.className = 'aura-tier-row';
     const currentTier = document.createElement('span');
@@ -158,16 +160,65 @@ async function render() {
     currentTier.style.color = reward.tierColor;
     currentTier.appendChild(icon(reward.tierIcon, 10));
     const tierName = document.createElement('span');
-    tierName.textContent = reward.tierDisplay;
+    tierName.textContent = `${reward.tierDisplay} Member`;
     currentTier.appendChild(tierName);
     tierRow.appendChild(currentTier);
-    const detailsLink = document.createElement('button');
-    detailsLink.className = 'aura-tier-row__link';
-    detailsLink.textContent = 'Tier Details';
-    detailsLink.appendChild(icon('chevronRight', 10));
-    detailsLink.addEventListener('click', (e) => { e.stopPropagation(); window.location.hash = '#/tier-details'; });
-    tierRow.appendChild(detailsLink);
     zone.appendChild(tierRow);
+
+    // Two action buttons: Tier Details + Rewards Catalog
+    const actionRow = document.createElement('div');
+    actionRow.className = 'aura-actions';
+
+    const tierBtn = document.createElement('button');
+    tierBtn.className = 'aura-action-btn';
+    const tierBtnIcon = icon('medalFill', 18);
+    tierBtnIcon.style.color = reward.tierColor;
+    tierBtn.appendChild(tierBtnIcon);
+    const tierBtnText = document.createElement('div');
+    tierBtnText.className = 'aura-action-btn__text';
+    tierBtnText.innerHTML = '<strong>Tier Details</strong><span>View levels & perks</span>';
+    tierBtn.appendChild(tierBtnText);
+    tierBtn.appendChild(icon('chevronRight', 14));
+    tierBtn.addEventListener('click', () => { window.location.hash = '#/tier-details'; });
+    actionRow.appendChild(tierBtn);
+
+    const rewardsBtn = document.createElement('button');
+    rewardsBtn.className = 'aura-action-btn';
+    const rewardsBtnIcon = icon('sparkles', 18);
+    rewardsBtnIcon.style.color = 'var(--color-neon)';
+    rewardsBtn.appendChild(rewardsBtnIcon);
+    const rewardsBtnText = document.createElement('div');
+    rewardsBtnText.className = 'aura-action-btn__text';
+    rewardsBtnText.innerHTML = '<strong>Rewards Catalog</strong><span>Redeem your points</span>';
+    rewardsBtn.appendChild(rewardsBtnText);
+    rewardsBtn.appendChild(icon('chevronRight', 14));
+    rewardsBtn.addEventListener('click', () => { window.location.hash = '#/aura'; });
+    actionRow.appendChild(rewardsBtn);
+
+    zone.appendChild(actionRow);
+
+    // Recent Activity
+    if (reward.history && reward.history.length > 0) {
+      const actHeader = document.createElement('div');
+      actHeader.className = 'aura-activity__header';
+      actHeader.textContent = 'Recent Activity';
+      zone.appendChild(actHeader);
+
+      for (const h of reward.history.slice(0, 3)) {
+        const row = document.createElement('div');
+        row.className = 'activity-row';
+        const pts = document.createElement('span');
+        pts.className = 'activity-row__pts';
+        pts.style.color = h.points > 0 ? 'var(--color-neon)' : 'var(--color-ember)';
+        pts.textContent = `${h.points > 0 ? '+' : ''}${h.points}`;
+        row.appendChild(pts);
+        const desc = document.createElement('span');
+        desc.className = 'activity-row__desc';
+        desc.textContent = h.description;
+        row.appendChild(desc);
+        zone.appendChild(row);
+      }
+    }
 
     auraCard.appendChild(zone);
     content.appendChild(auraCard);
