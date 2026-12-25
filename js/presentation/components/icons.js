@@ -94,13 +94,16 @@ const icons = {
   mugFill: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 10h14v7a4 4 0 01-4 4H7a4 4 0 01-4-4v-7z"/><path d="M17 12h2a3 3 0 010 6h-2"/></svg>`,
 };
 
-function ensureNS(svg) {
-  if (!svg) return '';
-  return svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
+const svgParser = new DOMParser();
+
+function parseSVG(raw) {
+  if (!raw) return null;
+  const full = raw.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
+  const doc = svgParser.parseFromString(full, 'image/svg+xml');
+  return doc.documentElement;
 }
 
 export function icon(name, size = 20, className = '') {
-  const svg = ensureNS(icons[name]);
   const wrapper = document.createElement('span');
   wrapper.className = `unp-icon ${className}`.trim();
   wrapper.setAttribute('aria-hidden', 'true');
@@ -110,15 +113,18 @@ export function icon(name, size = 20, className = '') {
   wrapper.style.alignItems = 'center';
   wrapper.style.justifyContent = 'center';
   wrapper.style.flexShrink = '0';
-  wrapper.innerHTML = svg;
-  const svgEl = wrapper.querySelector('svg');
+  const svgEl = parseSVG(icons[name]);
   if (svgEl) {
     svgEl.style.width = '100%';
     svgEl.style.height = '100%';
+    wrapper.appendChild(svgEl);
   }
   return wrapper;
 }
 
 export function iconHTML(name, size = 20) {
-  return `<span class="unp-icon" aria-hidden="true" style="width:${size}px;height:${size}px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">${ensureNS(icons[name])}</span>`;
+  const raw = icons[name];
+  if (!raw) return '';
+  const full = raw.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
+  return `<span class="unp-icon" aria-hidden="true" style="width:${size}px;height:${size}px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">${full}</span>`;
 }
