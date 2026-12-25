@@ -15,7 +15,7 @@ export function navigate(screenId, params = {}) {
 
   if (currentScreen) {
     const curEl = document.getElementById(`screen-${currentScreen}`);
-    backStack.push({ screen: currentScreen, params: currentParams, scrollTop: curEl ? curEl.scrollTop : 0 });
+    backStack.push({ screen: currentScreen, params: currentParams, scrollTop: window.scrollY || 0 });
   }
 
   showScreen(screenId, params, 'forward');
@@ -54,9 +54,9 @@ function showScreen(screenId, params, direction = 'forward', restoreScroll = 0) 
     target.removeAttribute('aria-hidden');
 
     if (direction === 'back') {
-      target.scrollTop = restoreScroll;
+      window.scrollTo(0, restoreScroll);
     } else {
-      target.scrollTop = 0;
+      window.scrollTo(0, 0);
     }
 
     if (!prefersReduced && currentScreen) {
