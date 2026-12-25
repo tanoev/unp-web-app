@@ -102,7 +102,7 @@ async function render() {
     scoreRow.className = 'aura-score-row';
     const scoreLeft = document.createElement('div');
     scoreLeft.className = 'aura-score-row__left';
-    const tierIcon = icon(reward.tierIcon, 28);
+    const tierIcon = icon('sparkle', 28);
     tierIcon.style.color = reward.tierColor;
     scoreLeft.appendChild(tierIcon);
     const scoreInfo = document.createElement('div');

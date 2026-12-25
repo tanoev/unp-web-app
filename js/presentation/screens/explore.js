@@ -86,18 +86,18 @@ function renderExploreList(content, events, venues) {
       card.className = 'explore-venue-card';
 
       card.innerHTML = `
-        <div class="explore-venue-card__status">
-          <span class="explore-venue-card__dot" style="background:${v.isOpen ? 'var(--color-success)' : 'var(--text-muted)'}"></span>
-          <span class="explore-venue-card__open" style="color:${v.isOpen ? 'var(--color-success)' : 'var(--text-muted)'}">${v.isOpen ? 'Open' : 'Closed'}</span>
+        <div class="explore-venue-card__rating-col">
+          <span class="explore-venue-card__rating">${iconHTML('starFill', 10)} ${v.rating}</span>
+          <span class="explore-venue-card__status-label" style="color:${v.isOpen ? 'var(--color-success)' : 'var(--text-muted)'}">
+            <span class="explore-venue-card__dot" style="background:${v.isOpen ? 'var(--color-success)' : 'var(--text-muted)'}"></span>
+            ${v.isOpen ? 'Open' : 'Closed'}
+          </span>
         </div>
         <div class="explore-venue-card__info">
           <span class="explore-venue-card__name">${v.name}</span>
           <span class="explore-venue-card__category">${v.category}</span>
         </div>
-        <div class="explore-venue-card__meta">
-          <span class="explore-venue-card__rating">${v.rating}</span>
-          <span class="explore-venue-card__arrow">${iconHTML('chevronRight', 14)}</span>
-        </div>
+        <span class="explore-venue-card__arrow">${iconHTML('chevronRight', 14)}</span>
       `;
 
       card.addEventListener('click', () => navigate('explore', { venueId: v.id }));
@@ -326,53 +326,93 @@ async function renderEventDetail(content, event) {
 }
 
 function renderVenueDetail(content, venue) {
-  const header = renderScreenHeader(venue.name, { showBack: true });
+  const header = renderScreenHeader('Explore', { showBack: true });
   content.appendChild(header);
 
-  const statusCard = document.createElement('div');
-  statusCard.className = 'event-detail-card';
+  // Venue hero section
+  const hero = document.createElement('div');
+  hero.className = 'explore-hero';
+  const heroIcon = icon('building', 90);
+  heroIcon.className = 'explore-hero__icon';
+  hero.appendChild(heroIcon);
+  const heroGrad = document.createElement('div');
+  heroGrad.className = 'explore-hero__gradient';
+  hero.appendChild(heroGrad);
 
-  const statusRow = document.createElement('div');
-  statusRow.className = 'detail-row';
-  const statusDot = document.createElement('span');
-  statusDot.style.cssText = `width:8px;height:8px;border-radius:50%;background:${venue.isOpen ? 'var(--color-success)' : 'var(--text-muted)'}`;
-  statusRow.appendChild(statusDot);
-  const statusText = document.createElement('span');
-  statusText.className = 'detail-row__text';
-  statusText.textContent = venue.isOpen ? 'Open Now' : 'Closed';
-  statusText.style.color = venue.isOpen ? 'var(--color-success)' : 'var(--text-muted)';
-  statusRow.appendChild(statusText);
-  statusCard.appendChild(statusRow);
+  const heroContent = document.createElement('div');
+  heroContent.className = 'explore-hero__content';
+  const catLabel = document.createElement('span');
+  catLabel.className = 'explore-hero__category';
+  catLabel.textContent = venue.category.toUpperCase();
+  heroContent.appendChild(catLabel);
+  const heroTitle = document.createElement('h1');
+  heroTitle.className = 'explore-hero__title';
+  heroTitle.textContent = venue.name;
+  heroContent.appendChild(heroTitle);
+  const venueRow = document.createElement('div');
+  venueRow.className = 'explore-hero__venue-row';
+  const statusBadge = document.createElement('span');
+  statusBadge.style.cssText = `display:inline-flex;align-items:center;gap:4px;color:${venue.isOpen ? 'var(--color-success)' : 'var(--text-muted)'}`;
+  statusBadge.innerHTML = `<span style="width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block"></span> ${venue.isOpen ? 'Open Now' : 'Closed'}`;
+  venueRow.appendChild(statusBadge);
+  const ratingBadge = document.createElement('span');
+  ratingBadge.style.cssText = 'color:var(--text-secondary)';
+  ratingBadge.textContent = ` · `;
+  venueRow.appendChild(ratingBadge);
+  venueRow.appendChild(renderStarRating(venue.rating, 12));
+  heroContent.appendChild(venueRow);
+  hero.appendChild(heroContent);
+  content.appendChild(hero);
 
-  const rows = [
-    { label: 'Address', value: venue.address },
-    { label: 'Category', value: venue.category },
-    { label: 'Distance', value: `${venue.distanceMiles} miles` },
+  // Detail card
+  const detailCard = document.createElement('div');
+  detailCard.className = 'event-detail-card';
+  detailCard.style.marginTop = 'var(--space-md)';
+
+  const details = [
+    { iconName: 'location', text: venue.address },
+    { iconName: 'forkKnife', text: venue.category },
+    { iconName: 'map', text: `${venue.distanceMiles} miles away` },
   ];
-  for (const r of rows) {
+  for (const r of details) {
     const row = document.createElement('div');
     row.className = 'detail-row';
-    const lbl = document.createElement('span');
-    lbl.className = 'detail-row__text';
-    lbl.style.color = 'var(--text-muted)';
-    lbl.textContent = r.label;
-    row.appendChild(lbl);
-    const val = document.createElement('span');
-    val.className = 'detail-row__text';
-    val.textContent = r.value;
-    row.appendChild(val);
-    statusCard.appendChild(row);
+    const ico = icon(r.iconName, 16);
+    ico.style.color = 'var(--color-copper)';
+    row.appendChild(ico);
+    const text = document.createElement('span');
+    text.className = 'detail-row__text';
+    text.textContent = r.text;
+    row.appendChild(text);
+    detailCard.appendChild(row);
   }
+  content.appendChild(detailCard);
 
-  const ratingRow = document.createElement('div');
-  ratingRow.className = 'detail-row';
-  const rLabel = document.createElement('span');
-  rLabel.className = 'detail-row__text';
-  rLabel.style.color = 'var(--text-muted)';
-  rLabel.textContent = 'Rating';
-  ratingRow.appendChild(rLabel);
-  ratingRow.appendChild(renderStarRating(venue.rating));
-  statusCard.appendChild(ratingRow);
+  // Related section
+  const relatedSection = document.createElement('section');
+  relatedSection.style.marginTop = 'var(--space-md)';
+  relatedSection.appendChild(renderSectionHeader('Related'));
+  const relChips = document.createElement('div');
+  relChips.className = 'linked-chips';
+  const relLinks = [
+    { label: 'The Pour', iconName: 'wineglassFill', route: 'pour' },
+    { label: 'Explore', iconName: 'magnifyingGlass', route: 'explore' },
+  ];
+  for (const l of relLinks) {
+    const chip = document.createElement('button');
+    chip.className = 'linked-chip';
+    chip.appendChild(icon(l.iconName, 12));
+    const text = document.createElement('span');
+    text.textContent = l.label;
+    chip.appendChild(text);
+    chip.addEventListener('click', () => navigate(l.route));
+    relChips.appendChild(chip);
+  }
+  relatedSection.appendChild(relChips);
+  content.appendChild(relatedSection);
 
-  content.appendChild(statusCard);
+  const footer = document.createElement('footer');
+  footer.className = 'responsible-footer';
+  footer.textContent = 'Please drink responsibly.';
+  content.appendChild(footer);
 }
