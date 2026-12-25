@@ -1,6 +1,6 @@
 import { registerScreen } from '../router.js';
 import { renderScreenHeader } from '../components/nav.js';
-import { icon } from '../components/icons.js';
+import { icon } from '../components/icons2.js';
 
 export function initAboutScreen() {
   registerScreen('about', render);

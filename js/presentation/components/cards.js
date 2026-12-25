@@ -1,4 +1,4 @@
-import { icon, iconHTML } from './icons.js';
+import { icon, iconHTML } from './icons2.js';
 
 function el(tag, className, attrs = {}) {
   const e = document.createElement(tag);

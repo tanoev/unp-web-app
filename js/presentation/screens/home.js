@@ -1,5 +1,5 @@
 import { registerScreen, navigate } from '../router.js';
-import { icon, iconHTML } from '../components/icons.js';
+import { icon, iconHTML } from '../components/icons2.js';
 import { renderLabelChip, renderSectionHeader } from '../components/cards.js';
 import * as repo from '../../data/repository.js';
 import { getTheme, toggleTheme } from '../../data/storage.js';
@@ -99,10 +99,12 @@ function buildBeverageHero(beverage) {
   card.setAttribute('tabindex', '0');
   card.setAttribute('aria-label', `Featured: ${beverage?.name || 'Midnight Old Fashioned'}`);
 
+  const hasImage = beverage?.imageURL;
   card.innerHTML = `
     <div class="hero-card__bg">
+      ${hasImage ? `<img class="hero-card__photo" src="${beverage.imageURL}" alt="" loading="eager">` : ''}
       <div class="hero-card__gradient-overlay"></div>
-      <div class="hero-card__bg-icon">${iconHTML('wineglassFill', 90)}</div>
+      ${!hasImage ? `<div class="hero-card__bg-icon">${iconHTML('wineglassFill', 90)}</div>` : ''}
       <div class="hero-card__fade"></div>
     </div>
     <div class="hero-card__content">

@@ -3,7 +3,7 @@
     "id": "bev1",
     "name": "Old Fashioned",
     "description": "Bourbon, bitters, and a whisper of sweetness",
-    "imageURL": null,
+    "imageURL": "assets/drinks/hero-splash.jpg",
     "ingredients": [
       "2 oz Bourbon whiskey",
       "2 dashes Angostura bitters",

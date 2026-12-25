@@ -1,5 +1,5 @@
 import { registerScreen } from '../router.js';
-import { icon } from '../components/icons.js';
+import { icon } from '../components/icons2.js';
 import { renderAvatarInitials, renderLabelChip } from '../components/cards.js';
 import { getTheme, toggleTheme } from '../../data/storage.js';
 import { Reward } from '../../domain/models.js';

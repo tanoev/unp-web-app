@@ -1,5 +1,5 @@
 import { registerScreen, navigate } from '../router.js';
-import { icon, iconHTML } from '../components/icons.js';
+import { icon, iconHTML } from '../components/icons2.js';
 import { renderSectionHeader, renderCircleCard, renderAvatarInitials, renderLabelChip } from '../components/cards.js';
 import * as repo from '../../data/repository.js';
 

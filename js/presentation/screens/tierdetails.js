@@ -1,6 +1,6 @@
 import { registerScreen } from '../router.js';
 import { renderScreenHeader } from '../components/nav.js';
-import { icon as iconSVG, iconHTML } from '../components/icons.js';
+import { icon as iconSVG, iconHTML } from '../components/icons2.js';
 import { renderIconCircle } from '../components/cards.js';
 import { Reward } from '../../domain/models.js';
 import * as repo from '../../data/repository.js';

@@ -1,6 +1,6 @@
 import { registerScreen } from '../router.js';
 import { renderScreenHeader } from '../components/nav.js';
-import { icon } from '../components/icons.js';
+import { icon } from '../components/icons2.js';
 import { renderLabelChip, renderSectionHeader, renderAvatarInitials, renderStarRating } from '../components/cards.js';
 
 export function initAmbassadorsScreen() {

@@ -1,4 +1,4 @@
-import { icon } from './icons.js';
+import { icon } from './icons2.js';
 import { getCollectionCount } from '../../data/storage.js';
 
 const TABS = [

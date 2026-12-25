@@ -1,6 +1,6 @@
 import { registerScreen, navigate } from '../router.js';
 import { renderScreenHeader } from '../components/nav.js';
-import { icon, iconHTML } from '../components/icons.js';
+import { icon, iconHTML } from '../components/icons2.js';
 import {
   renderStarRating, renderTagBadge, renderLabelChip, renderBeverageCard,
   renderSectionHeader,
