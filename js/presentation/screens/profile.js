@@ -186,16 +186,16 @@ async function render() {
 
   // Account settings — extra top margin to separate from Aura card
   renderSettingsGroup(content, 'ACCOUNT', [
-    { iconName: 'creditcard', label: 'Payment Methods', route: '#/settings' },
-    { iconName: 'location', label: 'Saved Addresses', route: '#/settings' },
+    { iconName: 'creditcard', label: 'Payment Methods' },
+    { iconName: 'location', label: 'Saved Addresses' },
     { iconName: 'bell', label: 'Notifications', route: '#/notifications' },
   ], true);
 
   // Preferences settings
   renderSettingsGroup(content, 'PREFERENCES', [
-    { iconName: 'locationArrow', label: 'Location Services', route: '#/settings' },
-    { iconName: 'paintbrush', label: 'Appearance', route: '#/settings' },
-    { iconName: 'globe', label: 'Language', route: '#/settings' },
+    { iconName: 'locationArrow', label: 'Location Services' },
+    { iconName: 'paintbrush', label: 'Appearance' },
+    { iconName: 'globe', label: 'Language' },
   ]);
 
   // Support settings — includes About UNP

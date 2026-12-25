@@ -94,8 +94,13 @@ const icons = {
   mugFill: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 10h14v7a4 4 0 01-4 4H7a4 4 0 01-4-4v-7z"/><path d="M17 12h2a3 3 0 010 6h-2"/></svg>`,
 };
 
+function ensureNS(svg) {
+  if (!svg) return '';
+  return svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
+}
+
 export function icon(name, size = 20, className = '') {
-  const svg = icons[name] || '';
+  const svg = ensureNS(icons[name]);
   const wrapper = document.createElement('span');
   wrapper.className = `unp-icon ${className}`.trim();
   wrapper.setAttribute('aria-hidden', 'true');
@@ -115,5 +120,5 @@ export function icon(name, size = 20, className = '') {
 }
 
 export function iconHTML(name, size = 20) {
-  return `<span class="unp-icon" aria-hidden="true" style="width:${size}px;height:${size}px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">${icons[name] || ''}</span>`;
+  return `<span class="unp-icon" aria-hidden="true" style="width:${size}px;height:${size}px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">${ensureNS(icons[name])}</span>`;
 }
