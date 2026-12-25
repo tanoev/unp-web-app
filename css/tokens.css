@@ -55,8 +55,8 @@
   /* ── Border radii ── */
   --radius-small: 8px;
   --radius-medium: 12px;
-  --radius-large: 16px;
-  --radius-xl: 24px;
+  --radius-large: 12px;
+  --radius-xl: 16px;
   --radius-pill: 50px;
 
   /* ── Typography ── */

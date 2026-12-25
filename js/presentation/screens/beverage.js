@@ -28,27 +28,8 @@ async function render() {
   if (!content) return;
   content.innerHTML = '';
 
-  // Header with toolbar chips (My Mood / Beverage) + upload + UNP Originals
-  const header = renderScreenHeader('The Pour', {
-    showBack: true,
-    toolbarChips: [
-      { label: 'My Mood', icon: 'faceSmiling', active: false, onClick: () => { window.location.hash = '#/pour'; } },
-      { label: 'Beverage', icon: 'wineglassFill', active: true, onClick: () => {} },
-    ],
-    rightActions: [],
-  });
+  const header = renderScreenHeader('Beverage', { showBack: true });
   content.appendChild(header);
-
-  // UNP Originals chip
-  const originalsBtn = document.createElement('button');
-  originalsBtn.className = 'toolbar-chip toolbar-chip--primary';
-  originalsBtn.style.marginBottom = 'var(--space-sm)';
-  originalsBtn.appendChild(icon('sparkles', 12));
-  const oText = document.createElement('span');
-  oText.textContent = 'UNP Originals';
-  originalsBtn.appendChild(oText);
-  originalsBtn.addEventListener('click', () => { window.location.hash = '#/originals'; });
-  content.appendChild(originalsBtn);
 
   // Search bar
   const searchBar = document.createElement('div');

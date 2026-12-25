@@ -27,7 +27,7 @@ async function render() {
     <div class="home-greeting">
       <div class="home-greeting__left">
         <span class="home-greeting__brand">UNP</span>
-        <p class="home-greeting__hello">${getTimeGreeting()}</p>
+        <p class="home-greeting__hello">${getTimeGreeting()}, Detroit</p>
       </div>
       <div class="home-greeting__right">
         <button class="home-greeting__icon-btn home-greeting__icon-btn--theme" aria-label="Toggle theme">
@@ -63,23 +63,18 @@ async function render() {
     repo.fetchPosts ? repo.fetchPosts() : Promise.resolve([]),
   ]);
 
-  bodyCards.appendChild(buildBeverageHero(beverages[0]));
+  const featuredEvent = events.find(e => e.isFeatured) || events[0];
+  bodyCards.appendChild(buildSpotlightHero(featuredEvent));
 
-  const twoUp = document.createElement('div');
-  twoUp.className = 'home-two-up';
-  twoUp.appendChild(buildTonightsMoveCard(events));
-  twoUp.appendChild(buildExploreCard(events, venues));
-  bodyCards.appendChild(twoUp);
+  bodyCards.appendChild(buildVibeSection());
 
-  if (beverages.length > 1) {
-    bodyCards.appendChild(buildTrendingStrip(beverages.slice(1, 6)));
-  }
+  bodyCards.appendChild(buildTonightSection(events, venues));
+
+  bodyCards.appendChild(buildBeverageSpotlight(beverages[0]));
 
   if (posts.length > 0) {
     bodyCards.appendChild(buildCircleTeaser(posts));
   }
-
-  bodyCards.appendChild(buildJourneyLinks());
 
   const disclaimer = document.createElement('p');
   disclaimer.className = 'disclaimer-banner';
@@ -92,107 +87,175 @@ async function render() {
   bodyCards.appendChild(footer);
 }
 
-function buildBeverageHero(beverage) {
+function buildSpotlightHero(event) {
   const card = document.createElement('article');
   card.className = 'hero-card';
   card.setAttribute('role', 'button');
   card.setAttribute('tabindex', '0');
-  card.setAttribute('aria-label', `Featured: ${beverage?.name || 'Midnight Old Fashioned'}`);
+  card.setAttribute('aria-label', `Featured: ${event.title}`);
 
-  const hasImage = beverage?.imageURL;
+  const time = new Date(event.date).toLocaleTimeString('en', { hour: 'numeric', minute: '2-digit' });
+  const categoryLabel = {
+    masterclass: 'Masterclass',
+    tasting: 'Tasting',
+    live_music: 'Live Music',
+    brunch: 'Brunch',
+    festival: 'Festival',
+    social: 'Social',
+  }[event.category] || 'Event';
+
   card.innerHTML = `
     <div class="hero-card__bg">
-      ${hasImage ? `<img class="hero-card__photo" src="${beverage.imageURL}" alt="" loading="eager">` : ''}
+      <img class="hero-card__photo" src="assets/drinks/hero-splash.jpg" alt="" loading="eager">
       <div class="hero-card__gradient-overlay"></div>
-      ${!hasImage ? `<div class="hero-card__bg-icon">${iconHTML('wineglassFill', 90)}</div>` : ''}
       <div class="hero-card__fade"></div>
     </div>
     <div class="hero-card__content">
-      <h2 class="hero-card__title">${beverage?.name || 'Midnight Old Fashioned'}</h2>
-      <p class="hero-card__subtitle">${beverage?.description || 'Smoked bourbon, demerara, aromatic bitters'}</p>
-      <span class="hero-card__link">Pour →</span>
+      <span class="hero-card__badge">Tonight ${time}</span>
+      <h2 class="hero-card__title">${event.title}</h2>
+      <p class="hero-card__subtitle">${event.venueName} · ${categoryLabel}</p>
+      <span class="hero-card__link">Details →</span>
     </div>
   `;
 
-  const handler = () => navigate('pour', { id: beverage?.id });
+  const handler = () => navigate('explore', { eventId: event.id });
   card.addEventListener('click', handler);
   card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handler(); } });
   return card;
 }
 
-function buildTonightsMoveCard(events) {
-  const first = events[0];
-  const card = document.createElement('article');
-  card.className = 'move-card move-card--compact';
-  card.setAttribute('role', 'button');
-  card.setAttribute('tabindex', '0');
-  card.setAttribute('aria-label', "Tonight's Move");
-
-  const timeStr = first ? new Date(first.date).toLocaleTimeString('en', { hour: 'numeric', minute: '2-digit' }) : '7 PM';
-
-  card.innerHTML = `
-    <div class="move-card__icon-wrap" style="background: var(--gradient-neon)">
-      ${iconHTML('moonStars', 20)}
-    </div>
-    <h3 class="move-card__title">Plan Your Night</h3>
-    <p class="move-card__subtitle">${first ? `Starts ${timeStr} · ${first.venueName}` : 'Curated for Detroit'}</p>
-  `;
-  card.querySelector('.move-card__icon-wrap .unp-icon').style.color = '#fff';
-
-  card.addEventListener('click', () => navigate('nextmove'));
-  card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigate('nextmove'); } });
-  return card;
-}
-
-function buildExploreCard(events, venues) {
-  const card = document.createElement('article');
-  card.className = 'events-near-card events-near-card--compact';
-  card.setAttribute('role', 'button');
-  card.setAttribute('tabindex', '0');
-  card.setAttribute('aria-label', 'Explore events and venues');
-
-  const openCount = venues.filter(v => v.isOpen).length;
-
-  card.innerHTML = `
-    <div class="events-near-card__icon-wrap" style="background: linear-gradient(135deg, rgba(6,182,212,0.25), rgba(6,182,212,0.08))">
-      ${iconHTML('magnifyingGlass', 20)}
-    </div>
-    <h3 class="events-near-card__title">Explore</h3>
-    <p class="events-near-card__venue">${events.length} events · ${openCount} venues open</p>
-  `;
-  card.querySelector('.events-near-card__icon-wrap .unp-icon').style.color = 'var(--color-azure)';
-
-  card.addEventListener('click', () => navigate('explore'));
-  card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigate('explore'); } });
-  return card;
-}
-
-function buildTrendingStrip(beverages) {
+function buildBeverageSpotlight(beverage) {
   const section = document.createElement('section');
-  section.className = 'home-trending';
+  section.className = 'home-beverage-spotlight';
+  section.setAttribute('role', 'button');
+  section.setAttribute('tabindex', '0');
 
-  const label = document.createElement('p');
-  label.className = 'home-trending__label';
-  label.textContent = 'Trending tonight';
-  section.appendChild(label);
+  const spirit = beverage?.ingredients?.[0]?.replace(/^[\d\s.\/]+(?:oz|ml|cl|dash(?:es)?|splash|cube)?\s*/i, '') || 'Bourbon whiskey';
+  const cat = beverage?.category ? beverage.category.charAt(0).toUpperCase() + beverage.category.slice(1) : 'Classics';
+
+  section.innerHTML = `
+    <div class="home-beverage-spotlight__icon">${iconHTML('wineglassFill', 18)}</div>
+    <div class="home-beverage-spotlight__body">
+      <span class="home-beverage-spotlight__badge">Beverage of the Day</span>
+      <span class="home-beverage-spotlight__name">${beverage?.name || 'Old Fashioned'}</span>
+      <span class="home-beverage-spotlight__meta">${spirit} · ${cat}</span>
+    </div>
+    <span class="home-beverage-spotlight__cta">View ${iconHTML('chevronRight', 12)}</span>
+  `;
+
+  const handler = () => navigate('pour');
+  section.addEventListener('click', handler);
+  section.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handler(); } });
+  return section;
+}
+
+function buildVibeSection() {
+  const section = document.createElement('section');
+  section.className = 'home-vibes';
+
+  const header = document.createElement('div');
+  header.className = 'home-vibes__header';
+  header.innerHTML = `
+    <h2 class="home-vibes__title">Plan Your Night</h2>
+    <button class="home-vibes__link">See all</button>
+  `;
+  header.querySelector('.home-vibes__link').addEventListener('click', () => navigate('nextmove'));
+  section.appendChild(header);
+
+  const hint = document.createElement('p');
+  hint.className = 'home-vibes__hint';
+  hint.textContent = 'Pick your vibe and we\u2019ll curate the night';
+  section.appendChild(hint);
 
   const strip = document.createElement('div');
-  strip.className = 'home-trending__strip';
+  strip.className = 'home-vibes__strip';
 
-  for (const bev of beverages) {
-    const chip = document.createElement('button');
-    chip.className = 'home-trending__chip';
-    chip.innerHTML = `
-      <span class="home-trending__chip-icon">${iconHTML('wineglassFill', 12)}</span>
-      <span class="home-trending__chip-name">${bev.name}</span>
+  const vibes = [
+    { id: 'spritz', name: 'Spritz First', sub: 'Light & social', ic: 'sparkles', gradient: 'linear-gradient(135deg, rgba(245,158,11,0.15), rgba(245,158,11,0.04))' },
+    { id: 'stirred', name: 'Stirred First', sub: 'Bold & curated', ic: 'flame', gradient: 'linear-gradient(135deg, rgba(139,92,246,0.15), rgba(139,92,246,0.04))' },
+    { id: 'surprise', name: 'Surprise Me', sub: 'Mix it up', ic: 'dice', gradient: 'linear-gradient(135deg, rgba(6,182,212,0.15), rgba(6,182,212,0.04))' },
+  ];
+
+  for (const v of vibes) {
+    const card = document.createElement('button');
+    card.className = 'home-vibes__card';
+    card.style.background = v.gradient;
+    card.innerHTML = `
+      <span class="home-vibes__card-icon">${iconHTML(v.ic, 20)}</span>
+      <span class="home-vibes__card-name">${v.name}</span>
+      <span class="home-vibes__card-sub">${v.sub}</span>
     `;
-    chip.addEventListener('click', () => navigate('pour', { id: bev.id }));
-    strip.appendChild(chip);
+    card.addEventListener('click', () => navigate('nextmove', { vibe: v.id }));
+    strip.appendChild(card);
   }
 
   section.appendChild(strip);
   return section;
 }
+
+function buildTonightSection(events, venues) {
+  const section = document.createElement('section');
+  section.className = 'home-tonight';
+
+  const header = document.createElement('div');
+  header.className = 'home-tonight__header';
+  header.innerHTML = `
+    <h2 class="home-tonight__title">Tonight in Detroit</h2>
+    <button class="home-tonight__see-all">See all</button>
+  `;
+  header.querySelector('.home-tonight__see-all').addEventListener('click', () => navigate('explore'));
+  section.appendChild(header);
+
+  const list = document.createElement('div');
+  list.className = 'home-tonight__list';
+
+  const featured = events.slice(0, 3);
+  for (const evt of featured) {
+    const time = new Date(evt.date).toLocaleTimeString('en', { hour: 'numeric', minute: '2-digit' });
+    const card = document.createElement('article');
+    card.className = 'home-tonight__card';
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+
+    const categoryLabel = {
+      masterclass: 'Masterclass',
+      tasting: 'Tasting',
+      live_music: 'Live Music',
+      brunch: 'Brunch',
+      festival: 'Festival',
+      social: 'Social',
+    }[evt.category] || 'Event';
+
+    card.innerHTML = `
+      <div class="home-tonight__time-col">
+        <span class="home-tonight__time">${time}</span>
+        <span class="home-tonight__cat">${categoryLabel}</span>
+      </div>
+      <div class="home-tonight__info">
+        <p class="home-tonight__event-title">${evt.title}</p>
+        <p class="home-tonight__venue">${evt.venueName}</p>
+      </div>
+      <span class="home-tonight__arrow">${iconHTML('chevronRight', 12)}</span>
+    `;
+
+    card.addEventListener('click', () => navigate('explore', { eventId: evt.id }));
+    list.appendChild(card);
+  }
+
+  section.appendChild(list);
+
+  const openVenues = venues.filter(v => v.isOpen);
+  if (openVenues.length > 0) {
+    const venueLink = document.createElement('button');
+    venueLink.className = 'home-tonight__venue-link';
+    venueLink.innerHTML = `${iconHTML('location', 11)} ${openVenues.length} venues open now`;
+    venueLink.addEventListener('click', () => navigate('explore'));
+    section.appendChild(venueLink);
+  }
+
+  return section;
+}
+
 
 function buildCircleTeaser(posts) {
   const section = document.createElement('section');
@@ -220,23 +283,3 @@ function buildCircleTeaser(posts) {
   return section;
 }
 
-function buildJourneyLinks() {
-  const row = document.createElement('nav');
-  row.className = 'home-journey-links';
-  row.setAttribute('aria-label', 'Browse journeys');
-
-  const journeys = [
-    { id: 'pour', label: 'The Pour' },
-    { id: 'nextmove', label: 'Next Move' },
-    { id: 'explore', label: 'Explore' },
-  ];
-
-  for (const j of journeys) {
-    const link = document.createElement('button');
-    link.className = 'home-journey-links__item';
-    link.textContent = j.label;
-    link.addEventListener('click', () => navigate(j.id));
-    row.appendChild(link);
-  }
-  return row;
-}

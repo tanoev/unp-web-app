@@ -34,10 +34,15 @@ function renderExploreList(content, events, venues) {
   const header = renderScreenHeader('Explore', { showBack: true });
   content.appendChild(header);
 
+  const locationCtx = document.createElement('div');
+  locationCtx.className = 'explore-location';
+  locationCtx.innerHTML = `${iconHTML('location', 12)} <span>Detroit, Michigan</span>`;
+  content.appendChild(locationCtx);
+
   // Events section
   if (events.length > 0) {
     const eventsSection = document.createElement('section');
-    eventsSection.style.marginTop = 'var(--space-sm)';
+    eventsSection.style.marginTop = 'var(--space-md)';
     eventsSection.appendChild(renderSectionHeader('Events', `${events.length} this week`, () => {}));
 
     const eventList = document.createElement('div');

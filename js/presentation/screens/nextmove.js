@@ -37,7 +37,8 @@ function formatEventTime(dateStr) {
   return d.toLocaleTimeString('en', { hour: 'numeric', minute: '2-digit' });
 }
 
-async function render() {
+async function render(params = {}) {
+  if (params.vibe) selectedVibe = params.vibe;
   const container = document.getElementById('screen-nextmove');
   const content = container.querySelector('.screen-content');
   if (!content) return;

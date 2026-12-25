@@ -124,133 +124,251 @@ main > section {
 .home-body-cards {
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
+  gap: 14px;
 }
 
-/* Two-up card grid */
-.home-two-up {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-sm);
-}
-
-/* Compact move card — stacked vertical for half-width */
-.move-card--compact {
-  flex-direction: column;
-  align-items: center;
-  gap: 0 !important;
-  padding: var(--space-md);
-  text-align: center;
-}
-.move-card--compact .move-card__icon-wrap {
-  width: 36px;
-  height: 36px;
-  margin-bottom: 8px;
-}
-.move-card--compact .move-card__title {
-  font-size: 15px;
-  line-height: 1.3;
-  margin: 0 0 4px;
-}
-.move-card--compact .move-card__subtitle {
-  font-size: 12px;
-  line-height: 1.3;
-  margin-top: auto;
-}
-
-/* Compact events card — stacked vertical for half-width */
-.events-near-card--compact {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: var(--space-md);
-  text-align: center;
-}
-.events-near-card--compact .events-near-card__icon-wrap {
-  width: 36px;
-  height: 36px;
-  margin-bottom: 8px;
-}
-.events-near-card--compact .events-near-card__title {
-  font-size: 15px;
-  line-height: 1.3;
-  margin: 0 0 4px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.events-near-card--compact .events-near-card__venue {
-  font-size: 12px;
-  margin-top: auto;
-}
-
-/* Journey links — quiet text nav at bottom */
-.home-journey-links {
-  display: flex;
-  justify-content: center;
-  gap: var(--space-lg);
-  padding: var(--space-sm) 0;
-}
-.home-journey-links__item {
-  font: var(--font-caption);
-  color: var(--text-muted);
-  letter-spacing: 0.3px;
-  transition: color 0.2s ease;
+/* Plan Your Night — vibe selector */
+.home-vibes {
   padding: var(--space-xs) 0;
 }
-.home-journey-links__item:hover {
+.home-vibes__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--space-sm);
+}
+.home-vibes__title {
+  font: var(--font-heading);
+  font-size: 17px;
+  color: var(--text-primary);
+  margin: 0;
+}
+.home-vibes__link {
+  font: var(--font-caption);
   color: var(--color-ember);
+  font-size: 13px;
 }
-
-/* Trending tonight strip */
-.home-trending {
-  padding: var(--space-xs) 0;
-}
-.home-trending__label {
+.home-vibes__hint {
   font: var(--font-caption);
-  color: var(--text-muted);
-  margin: 0 0 var(--space-sm);
   font-size: 12px;
-  letter-spacing: 0.3px;
+  color: var(--text-muted);
+  margin: 0 0 var(--space-sm) 0;
 }
-.home-trending__strip {
+.home-vibes__strip {
   display: flex;
-  gap: var(--space-xs);
+  gap: var(--space-sm);
   overflow-x: auto;
   scrollbar-width: none;
   padding-bottom: var(--space-xs);
 }
-.home-trending__strip::-webkit-scrollbar { display: none; }
-.home-trending__chip {
-  display: inline-flex;
+.home-vibes__strip::-webkit-scrollbar { display: none; }
+.home-vibes__card {
+  flex: 1;
+  min-width: 100px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   gap: 6px;
-  padding: 8px 14px;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  border: 1px solid rgba(245,158,11,0.1);
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition: border-color 0.2s ease, transform 0.15s ease;
+  padding: 18px 12px 14px;
+  border-radius: var(--radius-large);
+  border: 1px solid rgba(255,255,255,0.06);
   cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.15s ease;
 }
-.home-trending__chip:hover {
-  border-color: rgba(245,158,11,0.3);
-  transform: translateY(-1px);
+.home-vibes__card:hover {
+  border-color: rgba(255,255,255,0.12);
+  transform: translateY(-2px);
 }
-.home-trending__chip:active {
+.home-vibes__card:active {
   transform: scale(0.97);
 }
-.home-trending__chip-icon {
+.home-vibes__card-icon {
+  display: flex;
+  color: var(--text-secondary);
+}
+.home-vibes__card-name {
+  font: var(--font-caption);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.home-vibes__card-sub {
+  font: var(--font-caption);
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Tonight in Detroit section */
+.home-tonight {
+  padding: var(--space-xs) 0;
+}
+.home-tonight__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--space-sm);
+}
+.home-tonight__title {
+  font: var(--font-heading);
+  font-size: 17px;
+  color: var(--text-primary);
+  margin: 0;
+}
+.home-tonight__see-all {
+  font: var(--font-caption);
   color: var(--color-ember);
+  font-size: 13px;
+}
+.home-tonight__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.home-tonight__card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 14px 0;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.home-tonight__card:last-child {
+  border-bottom: none;
+}
+.home-tonight__card:hover {
+  background: rgba(255,255,255,0.03);
+}
+.home-tonight__card:active {
+  background: rgba(255,255,255,0.05);
+}
+.home-tonight__time-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 68px;
+  flex-shrink: 0;
+}
+.home-tonight__time {
+  font: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+.home-tonight__cat {
+  font: var(--font-caption);
+  font-size: 11px;
+  color: var(--color-ember);
+  opacity: 0.8;
+  line-height: 1.4;
+}
+.home-tonight__info {
+  flex: 1;
+  min-width: 0;
+}
+.home-tonight__event-title {
+  font: var(--font-body);
+  font-size: 14px;
+  color: var(--text-primary);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.home-tonight__venue {
+  font: var(--font-caption);
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 2px 0 0;
+}
+.home-tonight__arrow {
+  flex-shrink: 0;
+  color: var(--text-muted);
   opacity: 0.5;
   display: flex;
 }
-.home-trending__chip-name {
+.home-tonight__venue-link {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: var(--space-xs);
+  padding: 6px 0;
   font: var(--font-caption);
+  font-size: 12px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.home-tonight__venue-link:hover {
+  color: var(--color-ember);
+}
+
+/* Beverage Spotlight — standalone featured drink */
+.home-beverage-spotlight {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-md);
+  background: linear-gradient(135deg, rgba(245,158,11,0.06), rgba(245,158,11,0.02));
+  border-radius: var(--radius-large);
+  border: 1px solid rgba(245,158,11,0.1);
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+.home-beverage-spotlight:hover {
+  border-color: rgba(245,158,11,0.25);
+  transform: translateY(-1px);
+}
+.home-beverage-spotlight:active {
+  transform: scale(0.98);
+}
+.home-beverage-spotlight__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(245,158,11,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-ember);
+}
+.home-beverage-spotlight__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.home-beverage-spotlight__badge {
+  font: var(--font-caption);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--color-ember);
+}
+.home-beverage-spotlight__name {
+  font: var(--font-heading);
+  font-size: 16px;
+  color: var(--text-primary);
+}
+.home-beverage-spotlight__meta {
+  font: var(--font-caption);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.home-beverage-spotlight__cta {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font: var(--font-caption);
+  font-size: 12px;
   color: var(--text-secondary);
-  font-size: 13px;
+  flex-shrink: 0;
 }
 
 /* Pour Circle teaser */
@@ -395,12 +513,21 @@ main > section {
   font-size: 13px;
   color: var(--text-secondary);
 }
+.hero-card__badge {
+  font: var(--font-caption);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-ember);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
 .hero-card__link {
   font: var(--font-caption);
   color: var(--color-ember);
   margin-top: var(--space-xs);
   letter-spacing: 0.3px;
 }
+
 
 /* ── Tonight's Move Card ── */
 .move-card {
@@ -608,6 +735,9 @@ main > section {
   margin-bottom: var(--space-sm);
   font-size: 10px;
 }
+.method-card__spacer {
+  height: var(--space-xs);
+}
 .recipe-card__text {
   font: var(--font-body);
   font-size: 14px;
@@ -675,6 +805,114 @@ main > section {
   padding: var(--space-xs) var(--space-sm);
   border-radius: var(--radius-pill);
 }
+
+/* Mood CTA on Pour */
+.pour-mood-cta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  padding: 14px var(--space-md);
+  margin-bottom: var(--space-md);
+  background: linear-gradient(135deg, rgba(168,85,247,0.08), rgba(168,85,247,0.02));
+  border: 1px solid rgba(168,85,247,0.15);
+  border-radius: var(--radius-large);
+  text-align: left;
+}
+.pour-mood-cta__icon {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(168,85,247,0.12); color: var(--color-violet);
+  flex-shrink: 0;
+}
+.pour-mood-cta__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pour-mood-cta__title { font: var(--font-body); font-size: 15px; font-weight: 600; color: var(--text-primary); }
+.pour-mood-cta__sub { font: var(--font-caption); font-size: 12px; color: var(--text-muted); }
+.pour-mood-cta__arrow { color: var(--text-muted); flex-shrink: 0; }
+[data-theme="day"] .pour-mood-cta {
+  background: linear-gradient(135deg, rgba(168,85,247,0.06), rgba(168,85,247,0.01));
+  border-color: rgba(168,85,247,0.1);
+}
+
+/* Mood suggestion result on Pour */
+.pour-suggestion {
+  background: var(--color-surface);
+  border-radius: var(--radius-large);
+  padding: var(--space-lg) var(--space-md);
+  margin-bottom: var(--space-sm);
+  text-align: center;
+}
+.pour-suggestion__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-md);
+}
+.pour-suggestion__tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  font: var(--font-label); font-size: 10px;
+  letter-spacing: 0.8px;
+  color: var(--color-ember);
+}
+.pour-suggestion__clear {
+  color: var(--text-muted);
+  padding: var(--space-xs);
+}
+.pour-suggestion__icon { color: var(--color-ember); margin-bottom: var(--space-sm); }
+.pour-suggestion__name {
+  font: var(--font-display); font-size: 26px;
+  color: var(--text-primary); margin-bottom: 4px;
+}
+.pour-suggestion__desc {
+  font: var(--font-body); font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* Mood pill (small, for change mood action) */
+.pour-mood-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin: 0 var(--space-md) var(--space-md);
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--text-secondary);
+  font: var(--font-caption); font-size: 13px;
+  transition: all 0.2s ease;
+}
+.pour-mood-pill--active {
+  background: linear-gradient(135deg, rgba(168,85,247,0.12), rgba(168,85,247,0.04));
+  border-color: rgba(168,85,247,0.25);
+  color: var(--text-primary);
+}
+.pour-mood-pill .unp-icon:last-child {
+  opacity: 0.4;
+}
+[data-theme="day"] .pour-mood-pill {
+  background: rgba(0,0,0,0.04);
+  border-color: rgba(0,0,0,0.08);
+}
+
+/* UNP Originals CTA on Pour */
+.pour-originals-cta {
+  display: flex; align-items: center; gap: var(--space-md);
+  width: 100%; padding: 14px var(--space-md);
+  margin-top: var(--space-lg);
+  background: linear-gradient(135deg, rgba(168,85,247,0.08), rgba(168,85,247,0.02));
+  border: 1px solid rgba(168,85,247,0.15);
+  border-radius: var(--radius-large);
+  text-align: left;
+}
+.pour-originals-cta__icon {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(168,85,247,0.12); color: var(--color-violet);
+  flex-shrink: 0;
+}
+.pour-originals-cta__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pour-originals-cta__title { font: var(--font-body); font-size: 14px; font-weight: 600; color: var(--text-primary); }
+.pour-originals-cta__sub { font: var(--font-caption); font-size: 12px; color: var(--text-muted); }
+.pour-originals-cta__arrow { color: var(--text-muted); flex-shrink: 0; }
 
 /* Save Bar (sticky at bottom) */
 .save-bar {
@@ -1099,22 +1337,31 @@ main > section {
    ══════════════════════════════════════════════════ */
 
 /* Explore list view */
+.explore-location {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font: var(--font-caption);
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: var(--space-xs) 0;
+}
 .explore-list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-xs);
+  gap: 0;
 }
 .explore-event-card {
   display: flex;
   align-items: center;
   gap: var(--space-md);
-  padding: var(--space-md);
-  background: var(--color-surface);
-  border-radius: var(--radius-large);
+  padding: 14px 0;
   text-align: left;
-  transition: transform 0.12s ease;
+  transition: opacity 0.12s ease;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
 }
-.explore-event-card:active { transform: scale(0.97); }
+.explore-event-card:last-child { border-bottom: none; }
+.explore-event-card:active { opacity: 0.7; }
 .explore-event-card__time {
   display: flex;
   flex-direction: column;
@@ -1159,7 +1406,7 @@ main > section {
 .explore-event-card__category {
   font: var(--font-label);
   font-size: 10px;
-  color: var(--color-azure);
+  color: var(--color-ember);
   text-transform: capitalize;
 }
 .explore-event-card__arrow {
@@ -1170,13 +1417,13 @@ main > section {
   display: flex;
   align-items: center;
   gap: var(--space-md);
-  padding: var(--space-md);
-  background: var(--color-surface);
-  border-radius: var(--radius-large);
+  padding: 14px 0;
   text-align: left;
-  transition: transform 0.12s ease;
+  transition: opacity 0.12s ease;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
 }
-.explore-venue-card:active { transform: scale(0.97); }
+.explore-venue-card:last-child { border-bottom: none; }
+.explore-venue-card:active { opacity: 0.7; }
 .explore-venue-card__rating-col {
   display: flex;
   flex-direction: column;
@@ -2671,73 +2918,109 @@ main > section {
 }
 
 /* Mood selector drawer */
+.drawer-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: var(--space-sm);
+}
+.drawer-header__back,
+.drawer-header__close {
+  width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+  color: var(--text-secondary); border-radius: var(--radius-full);
+  transition: background 0.15s ease;
+}
+.drawer-header__back:active,
+.drawer-header__close:active { background: rgba(255,255,255,0.08); }
+.drawer-header__step {
+  font: var(--font-caption); font-size: 12px; letter-spacing: 0.04em;
+  color: var(--text-muted); text-transform: uppercase;
+}
+.drawer-heading {
+  font: var(--font-display); font-size: 22px;
+  color: var(--text-primary); text-align: center;
+  margin: var(--space-xs) 0 var(--space-md);
+}
+.drawer-cta { margin-top: var(--space-md); }
+
 .mood-step-indicator {
-  display: flex;
-  gap: var(--space-xs);
-  justify-content: center;
-  margin-bottom: var(--space-md);
+  display: flex; gap: var(--space-xs);
+  justify-content: center; margin-bottom: var(--space-sm);
 }
 .mood-step-dot {
-  width: 24px;
-  height: 4px;
-  border-radius: 2px;
+  width: 24px; height: 4px; border-radius: 2px;
   background: var(--color-surface-elevated);
+  transition: background 0.2s ease;
 }
-.mood-step-dot--active {
-  background: var(--color-ember);
-}
+.mood-step-dot--active { background: var(--color-ember); }
 
 .mood-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: grid; grid-template-columns: 1fr 1fr;
   gap: var(--space-sm);
-  margin: var(--space-md) 0;
 }
 .mood-tile {
   padding: var(--space-md);
   background: var(--color-surface);
   border-radius: var(--radius-large);
-  text-align: center;
-  cursor: pointer;
-  transition: all 0.25s ease;
+  text-align: center; cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: all 0.2s ease;
 }
 .mood-tile--selected {
-  background: var(--color-violet);
-  color: #000;
+  background: var(--color-violet); color: #000;
+  border-color: rgba(168,85,247,0.4);
 }
 .mood-tile__icon { font-size: 28px; margin-bottom: var(--space-xs); }
 .mood-tile__label {
-  font: var(--font-heading);
-  font-size: 14px;
-  color: var(--text-primary);
+  font: var(--font-heading); font-size: 14px;
+  color: var(--text-primary); display: block;
 }
 .mood-tile--selected .mood-tile__label { color: #000; }
 .mood-tile__sub {
-  font: var(--font-caption);
-  font-size: 12px;
-  color: var(--text-secondary);
-  margin-top: 2px;
+  font: var(--font-caption); font-size: 12px;
+  color: var(--text-secondary); margin-top: 2px; display: block;
 }
 .mood-tile--selected .mood-tile__sub { color: rgba(0,0,0,0.6); }
 
 .preference-cards {
-  display: flex;
-  gap: var(--space-md);
-  margin: var(--space-md) 0;
+  display: flex; gap: var(--space-md);
 }
 .preference-card {
-  flex: 1;
-  padding: var(--space-lg) var(--space-md);
+  flex: 1; padding: var(--space-lg) var(--space-md);
   background: var(--color-surface);
   border-radius: var(--radius-large);
-  text-align: center;
-  cursor: pointer;
-  transition: all 0.25s ease;
+  text-align: center; cursor: pointer;
   border: 1.5px solid transparent;
+  transition: all 0.2s ease;
 }
 .preference-card--selected {
   border-color: var(--color-ember);
   background: var(--color-surface-elevated);
+}
+.preference-card__label {
+  font: var(--font-heading); font-size: 14px;
+  color: var(--text-primary); margin-top: var(--space-sm); display: block;
+}
+
+/* Mood result card */
+.mood-result {
+  background: var(--color-surface); border-radius: var(--radius-large);
+  padding: var(--space-xl) var(--space-lg); text-align: center;
+}
+.mood-result__icon { color: var(--color-ember); display: block; margin-bottom: var(--space-sm); }
+.mood-result__name {
+  font: var(--font-display); font-size: 20px;
+  color: var(--text-primary);
+}
+.mood-result__desc {
+  font: var(--font-body); font-size: 14px;
+  color: var(--text-secondary); margin-top: var(--space-xs);
+}
+.mood-result__tag {
+  display: inline-block; margin-top: var(--space-md);
+  padding: 4px 12px; border-radius: var(--radius-pill);
+  font: var(--font-caption); font-size: 11px; letter-spacing: 0.03em;
+  color: var(--color-ember);
+  background: rgba(232,167,35,0.08);
+  text-transform: uppercase;
 }
 
 /* Collection screen */
