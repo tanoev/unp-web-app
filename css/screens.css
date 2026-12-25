@@ -1872,35 +1872,49 @@ main > section {
   transition: transform 0.12s ease;
 }
 .aura-zone:active { transform: scale(0.97); }
-.aura-zone__header {
+.aura-score-row {
   display: flex;
   align-items: center;
-  gap: var(--space-xs);
+  justify-content: space-between;
 }
-.aura-zone__label {
-  font: var(--font-label);
-  color: var(--color-ember);
-  letter-spacing: 2px;
+.aura-score-row__left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
 }
-.aura-zone__points {
-  font-size: 36px;
+.aura-score-row__info {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.aura-score-row__points {
+  font-size: 32px;
   font-weight: 700;
   font-family: var(--font-family-rounded);
   color: var(--text-primary);
+  line-height: 1;
 }
-.aura-zone__pts {
-  font: var(--font-body);
+.aura-score-row__label {
+  font: var(--font-caption);
   color: var(--text-muted);
-  margin-left: var(--space-xs);
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
-.aura-zone__link {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-  font: var(--font-label);
+.aura-score-row__right {
+  text-align: right;
+}
+.aura-score-row__next-pts {
+  display: block;
+  font: var(--font-body);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.aura-score-row__next-label {
+  display: block;
+  font: var(--font-caption);
   font-size: 11px;
   color: var(--text-muted);
-  margin-left: auto;
 }
 /* Tier zone */
 .tier-pill {
@@ -1924,29 +1938,31 @@ main > section {
   background: var(--gradient-ember);
   transition: width 0.6s ease;
 }
-.aura-tier-link {
+.aura-tier-row {
   display: flex;
   align-items: center;
-  gap: var(--space-xs);
-  font: var(--font-caption);
-  color: var(--text-muted);
+  justify-content: space-between;
   margin-top: var(--space-sm);
-  padding-top: var(--space-sm);
-  border-top: 1px solid rgba(96,96,128,0.15);
-  cursor: pointer;
 }
-.aura-tier-link span:last-of-type {
-  margin-left: auto;
-}
-.aura-activity__header {
-  font: var(--font-label);
-  font-size: 10px;
-  color: var(--text-muted);
+.aura-tier-row__current {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font: var(--font-caption);
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1px;
-  margin-top: var(--space-sm);
-  padding-top: var(--space-sm);
-  border-top: 1px solid rgba(96,96,128,0.15);
+}
+.aura-tier-row__link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font: var(--font-caption);
+  font-size: 12px;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
 }
 .activity-row {
   display: flex;
